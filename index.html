@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devarsh Joshi — Data &amp; Automation</title>
+<meta name="description" content="Data analyst and automation builder. I turn manual, error-prone reporting routines into tools people can run with one click.">
+<meta property="og:title" content="Devarsh Joshi — Data &amp; Automation">
+<meta property="og:description" content="I turn manual, error-prone reporting routines into tools people can run with one click.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c; --bg-2:#0b0d13; --surface:#10131b; --surface-2:#151926;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#e9ecf3; --muted:#8b93a7; --dim:#5d6478;
+  --a1:#5eead4; --a2:#60a5fa; --a3:#a78bfa; --amber:#fbbf24;
+  --grad:linear-gradient(115deg,var(--a1) 0%,var(--a2) 45%,var(--a3) 100%);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden; font-weight:400;
+}
+::selection{background:var(--a3);color:#07080c}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ── ambient background ───────────────────── */
+.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.30}
+.orb-1{width:620px;height:620px;background:#0e7490;top:-180px;left:-120px}
+.orb-2{width:560px;height:560px;background:#4c1d95;top:38%;right:-180px}
+.orb-3{width:520px;height:520px;background:#065f46;bottom:-160px;left:22%}
+.grid-bg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);}
+.noise{position:absolute;inset:0;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── cursor glow ──────────────────────────── */
+.cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(96,165,250,.09) 0%,transparent 62%);
+  transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+
+/* ── scroll progress ──────────────────────── */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:var(--grad);
+  box-shadow:0 0 14px rgba(96,165,250,.65)}
+
+/* ── nav ──────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;padding:20px 0;
+  transition:background .45s var(--ease),padding .45s var(--ease),border-color .45s;
+  border-bottom:1px solid transparent}
+nav.stuck{background:rgba(7,8,12,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:13px 0;border-bottom-color:var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:var(--mono);font-size:14px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;font-weight:500}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 12px var(--a1);
+  animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:13.5px;color:var(--muted);padding:8px 14px;border-radius:8px;
+  transition:color .3s,background .3s;position:relative}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{content:'';position:absolute;left:14px;right:14px;bottom:2px;height:1.5px;background:var(--grad);border-radius:2px}
+.nav-cta{font-size:13.5px;padding:9px 18px;border:1px solid var(--line-2);border-radius:99px;
+  transition:.35s var(--ease);white-space:nowrap}
+.nav-cta:hover{background:var(--text);color:var(--bg);border-color:var(--text);transform:translateY(-1px)}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+
+/* ── layout ───────────────────────────────── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+section{padding:120px 0;position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--a1);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--a1);opacity:.55}
+h2.sec{font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin-bottom:20px}
+h2.sec em{font-family:var(--serif);font-style:italic;font-weight:400;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-lead{color:var(--muted);font-size:17px;max-width:62ch;margin-bottom:56px;line-height:1.7}
+
+/* ── hero ─────────────────────────────────── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;
+  color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 15px;margin-bottom:34px;
+  background:rgba(255,255,255,.025)}
+.hero-badge .live{width:6px;height:6px;border-radius:50%;background:var(--a1);animation:pulse 2.6s infinite}
+h1{font-size:clamp(48px,8.4vw,104px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin-bottom:30px}
+h1 .line{display:block;overflow:hidden}
+h1 .line > span{display:block;transform:translateY(105%);opacity:0;
+  animation:riseIn 1.05s var(--ease) forwards}
+h1 .line:nth-child(2) > span{animation-delay:.11s}
+h1 .line:nth-child(3) > span{animation-delay:.22s}
+@keyframes riseIn{to{transform:translateY(0);opacity:1}}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch;line-height:1.72;margin-bottom:22px;
+  opacity:0;animation:fadeUp .95s var(--ease) .42s forwards}
+.hero-sub{font-size:15px;color:var(--dim);max-width:60ch;margin-bottom:42px;
+  opacity:0;animation:fadeUp .95s var(--ease) .52s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .95s var(--ease) .62s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font-size:14.5px;
+  font-weight:500;transition:.4s var(--ease);border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn-p{background:var(--text);color:var(--bg)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(233,236,243,.2)}
+.btn-s{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-s:hover{background:rgba(255,255,255,.07);transform:translateY(-2px);border-color:var(--muted)}
+.btn svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.scroll-cue{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:11px;opacity:0;animation:fadeUp 1s var(--ease) 1.1s forwards}
+.scroll-cue .bar{width:1px;height:44px;background:linear-gradient(var(--dim),transparent);position:relative;overflow:hidden}
+.scroll-cue .bar::after{content:'';position:absolute;top:-44px;left:0;width:1px;height:44px;
+  background:linear-gradient(transparent,var(--a1));animation:drop 2.1s var(--ease) infinite}
+@keyframes drop{to{top:44px}}
+
+/* ── marquee ──────────────────────────────── */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:22px 0;overflow:hidden;position:relative;z-index:2;background:rgba(255,255,255,.012)}
+.marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:130px;z-index:3;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:slide 42s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee-track span{font-family:var(--mono);font-size:13.5px;color:var(--dim);white-space:nowrap;
+  display:flex;align-items:center;gap:52px;transition:color .3s}
+.marquee-track span::after{content:'◆';font-size:6px;color:var(--a1);opacity:.5}
+
+/* ── stats ────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stat{background:var(--bg-2);padding:34px 28px;transition:background .45s var(--ease);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .45s}
+.stat:hover{background:var(--surface)}
+.stat:hover::before{opacity:.05}
+.stat .n{font-size:clamp(30px,3.6vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:11px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.stat .l{font-size:13.5px;color:var(--muted);line-height:1.5;position:relative}
+
+/* ── project filter ───────────────────────── */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:36px}
+.filter{font-family:var(--mono);font-size:12px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;transition:.35s var(--ease)}
+.filter:hover{border-color:var(--line-2);color:var(--text)}
+.filter.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* ── project cards ────────────────────────── */
+.projects{display:grid;gap:20px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--bg-2);overflow:hidden;
+  transition:border-color .5s var(--ease),transform .5s var(--ease),opacity .4s;position:relative}
+.card::after{content:'';position:absolute;inset:0;border-radius:20px;padding:1px;pointer-events:none;
+  background:var(--grad);opacity:0;transition:opacity .5s;
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover::after{opacity:.5}
+.card:hover{transform:translateY(-3px)}
+.card.hide{display:none}
+.card-head{padding:30px 32px;cursor:pointer;display:flex;gap:24px;align-items:flex-start;user-select:none}
+.card-num{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:7px;flex-shrink:0;letter-spacing:.05em}
+.card-main{flex:1;min-width:0}
+.card-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.tag.hl{background:rgba(94,234,212,.1);color:var(--a1);border-color:rgba(94,234,212,.24)}
+.card h3{font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+.card-sum{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:70ch}
+.card-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);flex-shrink:0;
+  display:grid;place-items:center;transition:.45s var(--ease);color:var(--muted);margin-top:3px}
+.card:hover .card-toggle{border-color:var(--line-2);color:var(--text)}
+.card.open .card-toggle{transform:rotate(45deg);background:var(--text);color:var(--bg);border-color:var(--text)}
+.card-body{max-height:0;overflow:hidden;transition:max-height .7s var(--ease)}
+.card-inner{padding:0 32px 34px 32px}
+.card-inner .divider{height:1px;background:var(--line);margin-bottom:26px}
+.blk{margin-bottom:24px}
+.blk:last-child{margin-bottom:0}
+.blk h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--a2);margin-bottom:11px;font-weight:500}
+.blk .txt,.blk .txt p{color:var(--muted);font-size:15px;line-height:1.75;max-width:78ch}
+.blk .txt p{margin-top:13px}
+.blk strong{color:var(--text);font-weight:600}
+.blk code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.06);padding:2px 6px;
+  border-radius:4px;color:var(--a1)}
+.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.metric{border:1px solid var(--line);border-radius:11px;padding:14px 18px;background:rgba(255,255,255,.02);min-width:120px}
+.metric .mv{font-family:var(--mono);font-size:19px;font-weight:500;color:var(--text);letter-spacing:-.02em}
+.metric .ml{font-size:11.5px;color:var(--dim);margin-top:3px}
+.stack{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:6px;
+  background:rgba(167,139,250,.09);color:#c4b5fd;border:1px solid rgba(167,139,250,.2)}
+
+/* ── skills ───────────────────────────────── */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skill-card{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg-2);
+  transition:.5s var(--ease)}
+.skill-card:hover{border-color:var(--line-2);transform:translateY(-3px);background:var(--surface)}
+.skill-card h4{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.skill-card h4 .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(96,165,250,.11);color:var(--a2);font-size:14px}
+.skill-card .note{font-size:12.5px;color:var(--dim);margin-bottom:16px;font-family:var(--mono)}
+.skill-list{display:flex;gap:7px;flex-wrap:wrap}
+.skill-list span{font-size:13px;padding:5px 11px;border-radius:7px;background:rgba(255,255,255,.045);
+  color:var(--muted);border:1px solid var(--line);transition:.3s}
+.skill-card:hover .skill-list span{border-color:var(--line-2);color:var(--text)}
+
+/* ── timeline ─────────────────────────────── */
+.tl{position:relative;padding-left:38px}
+.tl::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl-fill{position:absolute;left:7px;top:8px;width:1px;background:var(--grad);height:0;
+  transition:height .1s linear;box-shadow:0 0 10px rgba(96,165,250,.5)}
+.tl-item{position:relative;padding-bottom:46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-38px;top:7px;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--line-2);transition:.5s var(--ease)}
+.tl-item.lit::before{border-color:var(--a1);background:var(--a1);box-shadow:0 0 16px rgba(94,234,212,.6)}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--a1);margin-bottom:7px;letter-spacing:.04em}
+.tl-item h4{font-size:19px;font-weight:600;margin-bottom:3px;letter-spacing:-.015em}
+.tl-org{font-size:14px;color:var(--dim);margin-bottom:13px}
+.tl-item ul{list-style:none;display:grid;gap:9px}
+.tl-item li{color:var(--muted);font-size:15px;line-height:1.65;padding-left:19px;position:relative}
+.tl-item li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:1px;background:var(--dim)}
+.tl-item li strong{color:var(--text);font-weight:600}
+
+/* ── contact ──────────────────────────────── */
+.contact{text-align:center;padding:130px 0 110px}
+.contact h2{font-size:clamp(38px,6.5vw,76px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:24px}
+.contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact p{color:var(--muted);font-size:17.5px;max-width:52ch;margin:0 auto 42px;line-height:1.7}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index:2}
+.foot-in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;
+  align-items:center;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+/* ── reveal ───────────────────────────────── */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ── responsive ───────────────────────────── */
+@media(max-width:860px){
+  .nav-links{position:fixed;top:0;right:0;bottom:0;width:min(78vw,300px);background:rgba(11,13,19,.97);
+    backdrop-filter:blur(24px);flex-direction:column;justify-content:center;gap:8px;
+    transform:translateX(100%);transition:transform .55s var(--ease);border-left:1px solid var(--line);z-index:95}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:19px;padding:13px 30px}
+  .burger{display:block;z-index:96}
+  .nav-cta{display:none}
+  section{padding:84px 0}
+  .card-head{padding:24px;gap:15px;flex-wrap:wrap}
+  .card-inner{padding:0 24px 28px}
+  .card-num{display:none}
+  .contact{padding:90px 0 70px}
+  .hero{min-height:92vh}
+  .cursor-glow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  h1 .line > span{transform:none;opacity:1}
+  .hero-lead,.hero-sub,.hero-cta,.scroll-cue{opacity:1}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<div class="bg-wrap">
+  <div class="grid-bg"></div>
+  <div class="orb orb-1" data-par="0.05"></div>
+  <div class="orb orb-2" data-par="-0.035"></div>
+  <div class="orb orb-3" data-par="0.045"></div>
+  <div class="noise"></div>
+</div>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand"><span class="dot"></span>DEVARSH JOSHI</a>
+    <div class="nav-links" id="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="burger" id="burger" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-badge"><span class="live"></span>Ahmedabad, India &nbsp;·&nbsp; Open to on-site roles</div>
+    <h1>
+      <span class="line"><span>I build the tools</span></span>
+      <span class="line"><span>that make <em>data</em></span></span>
+      <span class="line"><span>actually usable.</span></span>
+    </h1>
+    <p class="hero-lead">
+      Four years turning manual, error-prone reporting routines into software that non-technical
+      people run with one click — across an EdTech platform serving 400,000 students in 18 states.
+    </p>
+    <p class="hero-sub">
+      Data analytics &nbsp;·&nbsp; Process automation &nbsp;·&nbsp; Project management &nbsp;·&nbsp; BI &amp; dashboards
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-p">See the work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#" class="btn btn-s" id="cvlink">Download CV
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13M7 12l5 5 5-5M5 21h14"/></svg></a>
+      <a href="#contact" class="btn btn-s">Contact</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="bar"></span></div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<section id="impact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">By the numbers</div>
+      <h2 class="sec">Scale I've <em>actually worked at</em></h2>
+      <p class="sec-lead">Every figure below is traceable to a file, a query or a run log — not an estimate.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="n" data-to="399900" data-fmt="k">0</div><div class="l">Students in the weekly master dataset, across 32 columns</div></div>
+      <div class="stat"><div class="n" data-to="4025">0</div><div class="l">Schools spanning 22 projects and 18 states</div></div>
+      <div class="stat"><div class="n" data-to="17986">0</div><div class="l">Lines of Python shipped across 32 production files</div></div>
+      <div class="stat"><div class="n" data-to="335">0</div><div class="l">Role-scoped report packages generated in a single run</div></div>
+      <div class="stat"><div class="n" data-to="34">0</div><div class="l">Automated tests on the AutoMailer web service</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORK ═══ -->
+<section id="work">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Selected work</div>
+      <h2 class="sec">Things I <em>designed, built</em> and shipped</h2>
+      <p class="sec-lead">
+        Click any project to open the full case. Each one replaced a manual routine that was
+        slow, fragile, or quietly producing wrong numbers.
+      </p>
+    </div>
+
+    <div class="filters rv" id="filters">
+      <button class="filter on" data-f="all">All</button>
+      <button class="filter" data-f="automation">Automation</button>
+      <button class="filter" data-f="analytics">Analytics &amp; BI</button>
+      <button class="filter" data-f="engineering">Engineering</button>
+      <button class="filter" data-f="ops">Operations &amp; QA</button>
+    </div>
+
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Capabilities</div>
+      <h2 class="sec">What I <em>work with</em></h2>
+      <p class="sec-lead">
+        Grouped honestly — daily tools first, and the AI-assisted development listed plainly,
+        because that's how most of the recent tooling was built.
+      </p>
+    </div>
+    <div class="skill-grid" id="skills-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Track record</div>
+      <h2 class="sec">Four years, <em>one mission</em></h2>
+      <p class="sec-lead">
+        All at Educational Initiatives — from support desk to leading project management
+        and analytics for a multi-state programme.
+      </p>
+    </div>
+    <div class="tl rv" id="tl">
+      <div class="tl-fill" id="tlfill"></div>
+
+      <div class="tl-item">
+        <div class="tl-date">July 2026 — Present</div>
+        <h4>Lead — Project Management &amp; Data Analytics</h4>
+        <div class="tl-org">Educational Initiatives Pvt. Ltd. · Ahmedabad</div>
+        <ul>
+          <li>Lead end-to-end assessment delivery across <strong>8 states</strong>, coordinating content, engineering and field teams and <strong>100+ field personnel</strong></li>
+          <li>Own operational monitoring for the programme — usage, activation, retention and device health tracked weekly against target</li>
+          <li>Deliver fortnightly executive reporting to the CEO and department leadership, including comparative and holiday-impact analysis</li>
+          <li>Built and maintain the automation suite the weekly reporting cycle now runs on</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">July 2024 — July 2026</div>
+        <h4>Senior Executive — Data Analytics &amp; Operations</h4>
+        <div class="tl-org">Educational Initiatives Pvt. Ltd. · Ahmedabad</div>
+        <ul>
+          <li>Rebuilt the Power BI dashboard ecosystem — <strong>5+ interactive dashboards</strong> covering impact, procurement, ticketing, assessment monitoring and usage, serving 50+ stakeholders</li>
+          <li>Rolled out Mobile Device Management across <strong>500+ devices</strong>, cutting device-related issues by ~70% and training 25+ field staff</li>
+          <li>Managed student class-upgrade processes, validating <strong>100,000+ student records</strong> at 98% accuracy</li>
+          <li>Built Redash dashboards on complex SQL for real-time multi-state operational analytics</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">June 2022 — July 2024</div>
+        <h4>Executive — Data Management &amp; Analytics</h4>
+        <div class="tl-org">Educational Initiatives Pvt. Ltd. · Ahmedabad</div>
+        <ul>
+          <li>Ran data quality audits in SQL and MongoDB with root-cause protocols, cutting error rates from <strong>12% to under 2%</strong></li>
+          <li>Automated ~80% of routine data management work in Python and Excel, saving <strong>15+ hours weekly</strong></li>
+          <li>Produced quarterly, half-yearly and annual impact reports for internal teams, external stakeholders and funding partners</li>
+          <li>Made 300,000+ record datasets usable through Power BI and advanced Excel dashboards</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">January 2022 — June 2022</div>
+        <h4>Customer Support Specialist (Contract)</h4>
+        <div class="tl-org">Educational Initiatives Pvt. Ltd. · Ahmedabad</div>
+        <ul>
+          <li>Handled technical queries from 50+ project team members, with MongoDB root-cause analysis and a ~4 hour average resolution time</li>
+          <li>Supported hardware rollouts including Raspberry Pi installations for the Naandi Project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div class="wrap rv">
+    <div class="eyebrow" style="justify-content:center">Let's talk</div>
+    <h2>Got a reporting process<br>that <em>shouldn't be manual?</em></h2>
+    <p>Open to data analytics, analytics engineering and BI roles in Ahmedabad. Happy to talk through any of the work above in detail.</p>
+    <div class="contact-links">
+      <a href="mailto:devarshjoshi2001@gmail.com" class="btn btn-p">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>
+        devarshjoshi2001@gmail.com</a>
+      <a href="https://www.linkedin.com/in/devarsh-joshi-746b41190/" target="_blank" rel="noopener" class="btn btn-s">LinkedIn</a>
+      <a href="#" class="btn btn-s" id="ghlink" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <span>© <span id="yr"></span> Devarsh Joshi</span>
+    <span>Ahmedabad, Gujarat · +91 89808 23248</span>
+  </div>
+</footer>
+
+<script>
+/* ══ CONFIG — edit these two lines ══ */
+const CONFIG = {
+  github: "https://github.com/devarshjoshi",     // ← replace with your real GitHub URL
+  cv:     "Devarsh_Joshi_Resume.pdf"             // ← CV file sitting next to this page
+};
+document.getElementById('ghlink').href = CONFIG.github;
+document.getElementById('cvlink').href = CONFIG.cv;
+document.getElementById('cvlink').setAttribute('download','');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ══ MARQUEE ══ */
+const TECH = ["Python","SQL","Pandas","ClickHouse","MongoDB","Power BI","Redash","Flask",
+  "openpyxl","Node.js","Docker","pytest","REST APIs","Tkinter","Pyodide","MySQL","JIRA",
+  "Git","Excel / VBA","Claude Code","matplotlib","MDM"];
+document.getElementById('mq').innerHTML =
+  [...TECH,...TECH].map(t=>`<span>${t}</span>`).join('');
+
+/* ══ PROJECTS ══ */
+const PROJECTS = [
+{
+  cat:["automation","engineering"], flag:"Lead project", year:"2025 — 2026",
+  title:"Weekly Insights Automation Suite",
+  sum:"A full Monday-morning reporting routine — four data sources, a 400,000-row merge and a 32-column master layout — reduced to a two-step, click-and-wait operation with backup and rollback built in.",
+  blocks:[
+    ["The problem","Every Monday the weekly usage report was assembled by hand: run two Redash queries, export a ClickHouse student list, paste it all into a master workbook, drag formulas down roughly 400,000 rows, sanity-check, distribute. It took a full morning — and a single mis-dragged formula corrupted the file <strong>silently</strong>, so the error surfaced days later in someone else's meeting."],
+    ["What I built","A desktop pipeline that runs the entire routine as one operation. Date windows compute themselves — cumulative from 1 July to last Sunday, weekly from last Monday to last Sunday — and stay editable before the run. It executes query 590 twice for cumulative and weekly usage, query 1841 for precise proficiency levels, and pulls the ClickHouse <code>userDetails</code> export, then merges all four into the 32-column master layout joined on <code>uid</code>.<p>Underneath it sits a general-purpose <strong>Redash Downloader</strong> — 543 lines of GUI plus a reusable API client — that reads any query's parameter schema from the Redash API at runtime and <strong>generates the matching input widgets on the fly</strong>: text, number, date, date-range, enum dropdowns, even dropdowns populated from a linked query's own results. Point it at a query ID and the right form appears. Queries run on a background thread so the window never freezes.</p>"],
+    ["The decision that mattered","Columns are matched <strong>by name, not by position</strong>. Upstream queries get reordered without warning, and a position-based merge fails silently — which is exactly the failure mode of the manual process it replaced. Name matching makes reordering harmless; missing values resolve to 0 rather than blank. I verified it end-to-end against the real 383,000-row <code>userDetails</code> export using deliberately shuffled usage files.<p>Inputs are archived to a timestamped backup folder on every run, and the master workbook is never written to.</p>"]
+  ],
+  metrics:[["383K","row join, verified"],["32","columns, A–AF"],["4","sources merged"]],
+  stack:["Python","Redash API","ClickHouse","pandas","openpyxl","Tkinter","threading"]
+},
+{
+  cat:["automation","engineering"], flag:"Desktop → Web", year:"2025 — 2026",
+  title:"AutoMailer — role-scoped reporting &amp; dispatch",
+  sum:"Generates a personalised report package for every field staff member and emails all of them in one run. Rebuilt as a tested, containerised web service that anyone can launch with a single click.",
+  blocks:[
+    ["The problem","Field staff each needed their own slice of the weekly data — a LIC, a Lead and a Manager see different scopes. Done by hand that's hours of filtering, saving and attaching, and the mistake is invisible: nobody notices until a manager receives another region's numbers."],
+    ["What I built","A 1,704-line production tool that extracts the reporting date range from the filename pattern <code>prefix-DD-MM-YY-to-DD-MM-YY-*.xlsx</code> — deliberately ignoring the file's own share and creation dates, because that metadata lies and the filename doesn't. It then generates role-scoped Excel and PDF packages per recipient, composes mobile-responsive HTML emails with each person's own figures inline, dispatches over SMTP in one operation, and writes a per-run audit log. All of it sits behind a dark-theme GUI on a background thread so non-technical staff can operate it without a terminal.<p>One verified test run produced <strong>335 role-scoped report packages</strong> in a single execution.</p>"],
+    ["Then I rebuilt it for the web","<code>automailer_web</code> is a Flask application with a <strong>34-test pytest suite</strong> across five modules — date extraction, metrics, email building, report generation and app routes. A <code>start.py</code> bootstrapper creates its own virtual environment, installs dependencies, starts the server and opens the browser, with a graceful fallback to system Python when a venv can't be built. Shipped with a Dockerfile plus <code>.command</code> and <code>.bat</code> launchers, because double-clicking is how people actually run things.<p>That test suite earned its keep: it caught a linter that had stripped a <code>pandas</code> import while leaving the code that needed it — a change that would have crashed the app on the first real file.</p>"]
+  ],
+  metrics:[["335","packages per run"],["34","automated tests"],["1,704","lines, core tool"]],
+  stack:["Python","Flask","pytest","pandas","openpyxl","SMTP / MIME","Docker","Tkinter"]
+},
+{
+  cat:["analytics"], flag:"Specification", year:"2026",
+  title:"EdTech Analytics Dashboard — spec &amp; build guide",
+  sum:"An 8-page dashboard system designed from a profile of the real data rather than assumptions, with 16 agreed metric definitions, a ₹0 stack, and the student-privacy question settled before any code was written.",
+  blocks:[
+    ["The problem","Reporting was scattered across Power BI, Redash and ad-hoc Excel. Nobody agreed on what 'active student' meant, so every dashboard answered a subtly different question and leadership got three numbers for one metric."],
+    ["What I built","A complete specification derived from profiling the actual data — 399,900 students across 32 columns, 22 projects, 18 states, 4,025 schools — not from what the schema claimed. It defines <strong>16 metrics</strong> precisely enough that two people computing the same figure get the same answer, and lays out <strong>8 dashboard pages</strong>: Executive Overview, Project Deep-Dive, Geography, School Explorer, Learning Levels, Team Performance, Trends and Data Quality.<p>It handles the data's real defects explicitly — <code>TBD</code>, <code>0</code> and <code>#N/A</code> appearing in staff-name fields, blank Medium values — and specifies the Python aggregation layer, repo structure, refresh workflow and acceptance checklist. Entire stack costs <strong>₹0</strong>.</p><p>Two deliverables: a build guide detailed enough for an AI agent to construct the system unaided, and a 5-page manager-facing spec with objectives, architecture, cost, a two-week plan, risks and approval asks.</p>"],
+    ["The call I made unprompted","The raw file contains names and UIDs of <strong>minors</strong>. I flagged that a public GitHub Pages site must publish aggregates only, that student-level access needs a private repository, and raised it as a decision for management — rather than quietly shipping it and hoping nobody looked."]
+  ],
+  metrics:[["16","metric definitions"],["8","dashboard pages"],["₹0","stack cost"]],
+  stack:["Data architecture","Metric design","Python","Power BI","Technical writing"]
+},
+{
+  cat:["analytics"], flag:"", year:"2026",
+  title:"BEI Monthly Retention Model",
+  sum:"Twelve months of retention and usage across 45 metrics — with the source data repaired first, and every repair documented so the numbers can be audited rather than trusted.",
+  blocks:[
+    ["The problem","A 12-month retention template covering 45 metrics per month had frozen values through February and nothing after. The underlying raw data was also dirty in ways that would quietly distort every downstream figure."],
+    ["What I built","Repaired the source first: excluded <strong>168 duplicate records</strong>, identified 6 students with zeroed usage, and landed on <strong>152,291 effective students</strong>. Then recomputed March through June from raw data using the same metric definitions the existing formulas used — so the frozen July–February figures and the new months are genuinely comparable rather than merely adjacent.<p>Shipped two files: the live formula master that stays the refresh source, and a values-only review copy — 112 KB, no formulas, no raw data, opens instantly — for sharing and sign-off.</p>"],
+    ["The part people skip","Every repair is documented on a <strong>Notes sheet</strong> inside the workbook. A corrected number with no audit trail is just a different unverified number. Representative output: Shimla in March — 690 schools, 13,230 onboarded, 10,520 active (79.5%); Kangra in June — 750 schools, 14,949 onboarded, 14,455 active (96.7%)."]
+  ],
+  metrics:[["152,291","effective students"],["45 × 12","metrics × months"],["168","duplicates removed"]],
+  stack:["Python","pandas","Excel modelling","Data quality"]
+},
+{
+  cat:["engineering","analytics"], flag:"Runs in the browser", year:"2026",
+  title:"EdTech Analyzer — desktop &amp; browser editions",
+  sum:"A 2,520-line report generator that turns a weekly Excel export into a self-contained HTML report with auto-detected red flags — then ported to run entirely client-side in the browser, at zero hosting cost and with no data ever leaving the user's machine.",
+  blocks:[
+    ["What it does","Reads the weekly Excel export and produces a standalone HTML report: KPI cards with week-on-week delta arrows, <strong>auto-detected red-flag alerts</strong> for zero-activity schools, high inactivity, proficiency drops and week-on-week declines, plus district usage, subject breakdown, proficiency histograms, top and bottom school rankings, a school × subject engagement heatmap, a colour-coded detail table, and a ready-to-paste email summary. Available as a CLI and a 408-line GUI."],
+    ["The browser port","I moved the whole analysis into the browser using <strong>Pyodide</strong> — the same Python, compiled to WebAssembly, installing <code>openpyxl</code> at runtime via micropip. There is no server and no upload step.<p>The engineering win is zero hosting cost. The <em>real</em> win is that the file never leaves the user's machine, which means student data is never in transit — a meaningful property when the rows describe children.</p>"]
+  ],
+  metrics:[["2,520","lines, analyzer"],["9","report sections"],["0","server cost"]],
+  stack:["Python","matplotlib","pandas","Pyodide / WASM","JavaScript","GitHub Pages"]
+},
+{
+  cat:["analytics","engineering"], flag:"", year:"2026",
+  title:"MAU / Retention Logic Rework",
+  sum:"Found that monthly-active-user figures were overstating engagement by counting repeat completions as new ones — then handled the 190,000-row consequence of fixing it.",
+  blocks:[
+    ["The problem","Monthly-active-user counts treated a repeat completion the same as a first one, so engagement looked healthier than it was. 'Pending' was also defined against the current week alone, which quietly excused students who had never completed at all."],
+    ["What I built","Split the population four ways — New MAU, Repeated MAU, Completed Earlier, and Pending — and redefined pending as <strong>never having completed in either week</strong>. Summaries now count only new completions, with repeats shown in their own column.<p>That definition change put roughly <strong>190,000 students</strong> in the pending set. Two 200,000-row sheets exhaust a browser tab's memory, so the pending list ships as a companion CSV alongside the workbook, with a <code>MAU Status</code> column added to the raw sheet so it stays filterable in Excel either way.</p>"],
+    ["How I knew","I <strong>confirmed the browser crash</strong> rather than predicting it, then designed around the measured limit. Validated the logic against a synthetic set with known overlap — 4 completions last week, 4 this week, 2 shared — expecting New 2, Repeated 2, Pending 6, and getting exactly that."]
+  ],
+  metrics:[["~190K","students reclassified"],["4","population segments"]],
+  stack:["Python","JavaScript","pandas","Large-dataset engineering"]
+},
+{
+  cat:["engineering"], flag:"", year:"2026",
+  title:"Adobe Reporting Backend",
+  sum:"A containerised Node.js reporting service that starts by double-click, shipped with a written security-risk assessment and go-live checklist instead of tribal knowledge.",
+  blocks:[
+    ["What I built","A Node.js service for the Adobe reporting pipeline, containerised with Docker and packaged with <code>.command</code> launchers so it starts by double-click on a Mac — setup, login and start as three separate, obvious steps.<p>It shipped with a written <code>SECURITY_RISKS.md</code> and a <code>GO_LIVE.md</code> checklist. Neither was requested. Both exist because a service that only one person knows how to safely deploy is a liability, not an asset.</p>"],
+    ["Adjacent work","A <strong>Zoho WorkDrive integration module</strong> implementing the OAuth refresh-token flow with proactive renewal at 50 minutes against a 60-minute token lifetime — so a long report run doesn't die halfway through on an expired token, which is the kind of failure that only ever shows up in production."]
+  ],
+  metrics:[["OAuth","refresh-token flow"],["3-step","double-click launch"]],
+  stack:["Node.js","Docker","REST APIs","OAuth 2.0","Python"]
+},
+{
+  cat:["analytics"], flag:"", year:"2026",
+  title:"Top Students Leaderboard",
+  sum:"A class-wise ranking tool with a defensible scoring method — volume-weighted accuracy, peer-group normalisation, and a methodology sheet shipped inside every output.",
+  blocks:[
+    ["The scoring model","Composite score of <strong>0.60 × usage + 0.40 × accuracy</strong>, with three deliberate design decisions.<p><strong>Accuracy is volume-weighted</strong> — <code>100 × SUM(correct) / SUM(attempted)</code> across Language, Math and English. A student who answered one question correctly should not outrank one who answered a thousand at 95%. This also neutralises a data glitch that was producing accuracy above 100%.</p><p><strong>Both metrics are min-max normalised within each school-and-class peer group</strong> before combining. That's what makes 'high usage, low accuracy' and 'low usage, high accuracy' students comparable at all — each is judged against their own classmates on both axes.</p>"],
+    ["Why it's trusted","<strong>Every output workbook carries a Methodology sheet</strong> explaining all of the above. A leaderboard nobody can interrogate is a leaderboard nobody believes — and one that gets quietly overridden. Building it on ClickHouse 22.3 also required window-function workarounds, since that version lacks the newer syntax."]
+  ],
+  metrics:[["60 / 40","usage / accuracy"],["Per class","peer normalisation"]],
+  stack:["Python","pandas","ClickHouse","Statistical methods"]
+},
+{
+  cat:["ops"], flag:"", year:"2025 — 2026",
+  title:"MDM Fleet Programme",
+  sum:"Owned mobile device management for a 500+ tablet school fleet — the launch capability matrix, the platform comparison, and the two constraints nobody had asked about.",
+  blocks:[
+    ["What I owned","Mobile device management for the school tablet fleet: Headwind MDM rollout across Lenovo tablets, Chrome APK deployment fixes, and a written comparison of MIRA MDM against Headwind to settle the platform decision.<p>I authored the <strong>18-point launch capability matrix</strong> — managed launcher, OEM launcher block, admin exit password, app whitelist, URL filtering, Play Store, camera, system settings, Wi-Fi, Bluetooth and mobile data, USB transfer, screen capture, silent app install, remote lock and wipe, status reporting, GPS — each marked enabled or disabled at launch, each with its reason. Anything not on the list stays off by default.</p>"],
+    ["The two things nobody asked","<strong>Device Owner enrolment via QR requires a factory reset</strong>, so it has to happen before tablets are dispatched to schools — not after, when it means recalling the fleet. And the test devices span <strong>Android 13 and Android 15</strong>, which behave differently on the admin-password screen; a 14+ fleet needs re-testing on that exact build rather than an assumption that the config carries over.<p>Both would have been discovered eventually. Discovering them before dispatch is the entire difference.</p>"]
+  ],
+  metrics:[["500+","devices managed"],["18","capability decisions"],["~70%","fewer device issues"]],
+  stack:["Headwind MDM","Android device management","Vendor coordination","Field training"]
+},
+{
+  cat:["ops","analytics"], flag:"", year:"2026",
+  title:"Department-wise School Sampling",
+  sum:"A stratified sample that gives the same programme-level picture as a full census — and, harder, a field brief that stopped teams quietly substituting schools.",
+  blocks:[
+    ["The design","Assessing every school is neither practical nor necessary. I designed a stratified sample covering every department and every school size, so the assessed set reflects the full programme and the results hold at programme level — at a fraction of the time, cost and disruption."],
+    ["The harder half","The real failure mode of any sampled list isn't the statistics. It's a field team quietly swapping a hard-to-reach school for a convenient one, which breaks the stratification and invalidates the results for the whole programme — silently.<p>So the field brief gives the <strong>reason alongside the rule</strong>, provides a buffer list for genuine exceptions, and states the consequence of substitution explicitly. An unexplained instruction gets worked around. An explained one gets followed.</p>"]
+  ],
+  metrics:[["Stratified","by dept &amp; size"],["Buffer list","for exceptions"]],
+  stack:["Stratified sampling","Methodology writing","Field communication"]
+},
+{
+  cat:["ops"], flag:"", year:"2026",
+  title:"Multilingual Baseline Testing 2026-27",
+  sum:"Test coverage for the annual baseline assessment across seven languages in both online and offline delivery modes.",
+  blocks:[
+    ["Scope","Test coverage for the 2026-27 baseline assessment across <strong>seven languages</strong> — Hindi, Gujarati, Marathi, Punjabi, Tamil, Telugu and Kannada — in both online and offline delivery, spanning the Content, Field, IT and QA workstreams.<p>Also handled the Telangana class-upgrade master and transfer data, and the Himachal and Karnataka online-school rosters.</p>"]
+  ],
+  metrics:[["7","languages"],["2","delivery modes"],["4","workstreams"]],
+  stack:["QA","Localisation testing","Assessment operations"]
+}
+];
+
+const projEl = document.getElementById('projects');
+projEl.innerHTML = PROJECTS.map((p,i)=>`
+<article class="card" data-cat="${p.cat.join(' ')}">
+  <div class="card-head">
+    <div class="card-num">${String(i+1).padStart(2,'0')}</div>
+    <div class="card-main">
+      <div class="card-tags">
+        ${p.flag?`<span class="tag hl">${p.flag}</span>`:''}
+        <span class="tag">${p.year}</span>
+        ${p.cat.map(c=>`<span class="tag">${c}</span>`).join('')}
+      </div>
+      <h3>${p.title}</h3>
+      <p class="card-sum">${p.sum}</p>
+    </div>
+    <div class="card-toggle">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/></svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-inner">
+      <div class="divider"></div>
+      ${p.blocks.map(b=>`<div class="blk"><h4>${b[0]}</h4><div class="txt">${b[1]}</div></div>`).join('')}
+      <div class="blk"><h4>Key figures</h4>
+        <div class="metrics">${p.metrics.map(m=>`<div class="metric"><div class="mv">${m[0]}</div><div class="ml">${m[1]}</div></div>`).join('')}</div>
+      </div>
+      <div class="blk"><h4>Stack</h4>
+        <div class="stack">${p.stack.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+      </div>
+    </div>
+  </div>
+</article>`).join('');
+
+/* expand / collapse */
+projEl.addEventListener('click', e=>{
+  const head = e.target.closest('.card-head'); if(!head) return;
+  const card = head.parentElement, body = card.querySelector('.card-body');
+  const open = card.classList.toggle('open');
+  body.style.maxHeight = open ? body.scrollHeight+'px' : '0px';
+});
+window.addEventListener('resize', ()=>{
+  document.querySelectorAll('.card.open .card-body').forEach(b=>b.style.maxHeight=b.scrollHeight+'px');
+});
+
+/* filters */
+document.getElementById('filters').addEventListener('click', e=>{
+  const b = e.target.closest('.filter'); if(!b) return;
+  document.querySelectorAll('.filter').forEach(f=>f.classList.remove('on'));
+  b.classList.add('on');
+  const f = b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>{
+    const show = f==='all' || c.dataset.cat.includes(f);
+    c.classList.toggle('hide',!show);
+    if(!show && c.classList.contains('open')){
+      c.classList.remove('open'); c.querySelector('.card-body').style.maxHeight='0px';
+    }
+  });
+});
+
+/* ══ SKILLS ══ */
+const SKILLS = [
+  {ic:"◈",t:"Data & Databases",n:"daily",l:["SQL","ClickHouse","MongoDB","MySQL","PostgreSQL","DBeaver","Query optimisation"]},
+  {ic:"◉",t:"Analytics & BI",n:"daily",l:["Power BI","Redash","Advanced Excel","KPI &amp; metric design","Impact reporting","Trend analysis"]},
+  {ic:"⬡",t:"Python",n:"daily",l:["pandas","NumPy","openpyxl","matplotlib","Tkinter","pytest","PyInstaller","ETL"]},
+  {ic:"◐",t:"Engineering",n:"working proficiency",l:["Flask","Node.js","Docker","REST APIs","OAuth 2.0","Git / GitHub","Pyodide / WASM","HTML / CSS / JS"]},
+  {ic:"✦",t:"AI-assisted development",n:"how most recent tooling was built",l:["Claude Code","Cowork","Gemini","Spec writing","Output verification","Prompt design"]},
+  {ic:"◇",t:"Operations & delivery",n:"current role",l:["Project management","JIRA","Assessment lifecycle","Field team coordination","Vendor management","MDM (Headwind)"]},
+  {ic:"◎",t:"Quality & governance",n:"",l:["Test case authoring","Bug triage","Data quality audit","PII &amp; minors' data handling","Root-cause analysis"]},
+  {ic:"⬢",t:"Communication",n:"",l:["Executive reporting","Technical writing","Methodology docs","Non-technical training","English / Hindi / Gujarati"]}
+];
+document.getElementById('skills-grid').innerHTML = SKILLS.map(s=>`
+<div class="skill-card">
+  <h4><span class="ic">${s.ic}</span>${s.t}</h4>
+  ${s.n?`<div class="note">${s.n}</div>`:'<div class="note">&nbsp;</div>'}
+  <div class="skill-list">${s.l.map(x=>`<span>${x}</span>`).join('')}</div>
+</div>`).join('');
+
+/* ══ SCROLL ENGINE ══ */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog = document.getElementById('prog');
+const nav  = document.getElementById('nav');
+const tl   = document.getElementById('tl');
+const tlfill = document.getElementById('tlfill');
+const orbs = document.querySelectorAll('[data-par]');
+const navA = [...document.querySelectorAll('.nav-links a')];
+const secs = navA.map(a=>document.querySelector(a.getAttribute('href')));
+let ticking = false;
+
+function frame(){
+  const y = scrollY, h = document.body.scrollHeight - innerHeight;
+  prog.style.width = (h>0 ? (y/h)*100 : 0) + '%';
+  nav.classList.toggle('stuck', y > 40);
+
+  if(!reduce) orbs.forEach(o=>{ o.style.transform = `translateY(${y * +o.dataset.par}px)`; });
+
+  // timeline draw
+  if(tl){
+    const r = tl.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight*0.72 - r.top) / r.height));
+    tlfill.style.height = (p * (tl.offsetHeight - 16)) + 'px';
+    document.querySelectorAll('.tl-item').forEach(it=>{
+      it.classList.toggle('lit', it.getBoundingClientRect().top < innerHeight*0.72);
+    });
+  }
+
+  // scroll spy
+  let cur = 0;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top <= innerHeight*0.35) cur = i; });
+  navA.forEach((a,i)=>a.classList.toggle('active', i===cur && scrollY > innerHeight*0.4));
+
+  ticking = false;
+}
+addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(frame); ticking = true; } }, {passive:true});
+frame();
+
+/* ══ REVEAL ══ */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* stagger project cards in */
+document.querySelectorAll('.card').forEach((c,i)=>{
+  c.classList.add('rv'); c.style.transitionDelay = Math.min(i,6)*60 + 'ms'; io.observe(c);
+});
+document.querySelectorAll('.skill-card').forEach((c,i)=>{
+  c.classList.add('rv'); c.style.transitionDelay = Math.min(i,7)*55 + 'ms'; io.observe(c);
+});
+
+/* ══ COUNTERS ══ */
+const fmt = (v,k)=> k==='k' && v>=1000 ? v.toLocaleString('en-IN') : v.toLocaleString('en-IN');
+const cio = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.to, k = el.dataset.fmt;
+    if(reduce){ el.textContent = fmt(to,k); cio.unobserve(el); return; }
+    const t0 = performance.now(), dur = 1700;
+    (function step(t){
+      const p = Math.min(1,(t-t0)/dur);
+      const eased = 1 - Math.pow(1-p, 4);
+      el.textContent = fmt(Math.round(to*eased), k);
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
+
+/* ══ CURSOR GLOW ══ */
+if(!reduce && matchMedia('(hover:hover)').matches){
+  const g = document.getElementById('glow');
+  let gx=0, gy=0, tx=0, ty=0;
+  addEventListener('mousemove', e=>{ tx=e.clientX; ty=e.clientY; g.style.opacity='1'; }, {passive:true});
+  (function loop(){
+    gx += (tx-gx)*0.09; gy += (ty-gy)*0.09;
+    g.style.left = gx+'px'; g.style.top = gy+'px';
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ══ MOBILE NAV ══ */
+const burger = document.getElementById('burger'), links = document.getElementById('navlinks');
+burger.addEventListener('click', ()=>links.classList.toggle('open'));
+links.addEventListener('click', e=>{ if(e.target.tagName==='A') links.classList.remove('open'); });
+</script>
+</body>
+</html>
