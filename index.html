@@ -148,7 +148,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;
 .stat::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .45s}
 .stat:hover{background:var(--surface)}
 .stat:hover::before{opacity:.05}
-.stat .n{font-size:clamp(30px,3.6vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:11px;
+.stat .n{font-size:clamp(26px,3vw,37px);white-space:nowrap;font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:11px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
 .stat .l{font-size:13.5px;color:var(--muted);line-height:1.5;position:relative}
 
@@ -202,6 +202,20 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;
 .stack{display:flex;gap:7px;flex-wrap:wrap}
 .chip{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:6px;
   background:rgba(167,139,250,.09);color:#c4b5fd;border:1px solid rgba(167,139,250,.2)}
+
+/* ── process ──────────────────────────────── */
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.step{background:var(--bg-2);padding:30px 24px 32px;position:relative;transition:background .5s var(--ease)}
+.step::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad);
+  transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.step.lit::before{transform:scaleX(1)}
+.step:hover{background:var(--surface)}
+.step .sn{font-family:var(--mono);font-size:11px;color:var(--a1);letter-spacing:.14em;margin-bottom:16px;
+  display:flex;align-items:center;gap:9px}
+.step .sn::after{content:'';flex:1;height:1px;background:var(--line)}
+.step h4{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:9px;line-height:1.3}
+.step p{font-size:14px;color:var(--muted);line-height:1.62}
 
 /* ── skills ───────────────────────────────── */
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
@@ -293,6 +307,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
   <div class="nav-in">
     <a href="#top" class="brand"><span class="dot"></span>DEVARSH JOSHI</a>
     <div class="nav-links" id="navlinks">
+      <a href="#approach">Approach</a>
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -320,7 +335,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
       people run with one click — across an EdTech platform serving 400,000 students in 18 states.
     </p>
     <p class="hero-sub">
-      Data analytics &nbsp;·&nbsp; Process automation &nbsp;·&nbsp; Project management &nbsp;·&nbsp; BI &amp; dashboards
+      MIS &amp; reporting automation &nbsp;·&nbsp; Data analytics &nbsp;·&nbsp; BI &amp; dashboards
+      &nbsp;·&nbsp; Project management &nbsp;·&nbsp; Training &amp; development
     </p>
     <div class="hero-cta">
       <a href="#work" class="btn btn-p">See the work
@@ -353,6 +369,21 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
       <div class="stat"><div class="n" data-to="335">0</div><div class="l">Role-scoped report packages generated in a single run</div></div>
       <div class="stat"><div class="n" data-to="34">0</div><div class="l">Automated tests on the AutoMailer web service</div></div>
     </div>
+  </div>
+</section>
+
+<!-- ═══ APPROACH ═══ -->
+<section id="approach">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">How I work</div>
+      <h2 class="sec">From a vague ask to a <em>system that runs itself</em></h2>
+      <p class="sec-lead">
+        Most of my work is MIS automation: someone describes a report they need, and I take it all
+        the way to something that produces itself every week without me. The same five steps every time.
+      </p>
+    </div>
+    <div class="proc rv" id="proc"></div>
   </div>
 </section>
 
@@ -417,7 +448,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
           <li>Lead end-to-end assessment delivery across <strong>8 states</strong>, coordinating content, engineering and field teams and <strong>100+ field personnel</strong></li>
           <li>Own operational monitoring for the programme — usage, activation, retention and device health tracked weekly against target</li>
           <li>Deliver fortnightly executive reporting to the CEO and department leadership, including comparative and holiday-impact analysis</li>
-          <li>Built and maintain the automation suite the weekly reporting cycle now runs on</li>
+          <li>Gather reporting requirements from stakeholders, convert them into written specifications, then build and automate the result as a repeatable model rather than a one-off</li>
+          <li>Built and maintain the MIS automation suite the weekly reporting cycle now runs on</li>
         </ul>
       </div>
 
@@ -429,7 +461,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
           <li>Rebuilt the Power BI dashboard ecosystem — <strong>5+ interactive dashboards</strong> covering impact, procurement, ticketing, assessment monitoring and usage, serving 50+ stakeholders</li>
           <li>Rolled out Mobile Device Management across <strong>500+ devices</strong>, cutting device-related issues by ~70% and training 25+ field staff</li>
           <li>Managed student class-upgrade processes, validating <strong>100,000+ student records</strong> at 98% accuracy</li>
-          <li>Built Redash dashboards on complex SQL for real-time multi-state operational analytics</li>
+          <li>Built Redash and Zoho Analytics dashboards on complex SQL for real-time multi-state operational analytics</li>
+          <li>Ran dashboard and MDM training across the organisation — <strong>100+ people trained</strong> to date, with written materials so teams could self-serve</li>
         </ul>
       </div>
 
@@ -484,7 +517,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;position:relative;z-index
 <script>
 /* ══ CONFIG — edit these two lines ══ */
 const CONFIG = {
-  github: "https://github.com/devarshjoshi08",     // ← replace with your real GitHub URL
+  github: "https://github.com/devarshjoshi08",
   cv:     "Devarsh_Joshi_Resume.pdf"             // ← CV file sitting next to this page
 };
 document.getElementById('ghlink').href = CONFIG.github;
@@ -493,11 +526,25 @@ document.getElementById('cvlink').setAttribute('download','');
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ══ MARQUEE ══ */
-const TECH = ["Python","SQL","Pandas","ClickHouse","MongoDB","Power BI","Redash","Flask",
-  "openpyxl","Node.js","Docker","pytest","REST APIs","Tkinter","Pyodide","MySQL","JIRA",
-  "Git","Excel / VBA","Claude Code","matplotlib","MDM"];
+const TECH = ["Python","SQL","Pandas","ClickHouse","MongoDB","Power BI","Redash","Zoho Analytics",
+  "Flask","openpyxl","Node.js","Docker","pytest","REST APIs","Tkinter","Pyodide","MySQL","JIRA",
+  "Git","Excel / VBA","Claude Code","matplotlib","MDM","MIS automation"];
 document.getElementById('mq').innerHTML =
   [...TECH,...TECH].map(t=>`<span>${t}</span>`).join('');
+
+/* ══ PROCESS ══ */
+const STEPS = [
+  ["Gather","Sit with the people who need the report and find out what decision it actually drives. The stated ask and the real need are rarely the same thing."],
+  ["Specify","Write it down before building — metric definitions precise enough that two people compute the same number, plus the data defects the source is known to contain."],
+  ["Build","Develop the pipeline, the dashboard or the tool. Test against real data at real volume, including the shapes that break it."],
+  ["Automate","Remove myself from the loop. Scheduled runs, auto-computed date windows, backup and rollback, an audit log when something goes wrong."],
+  ["Scale & enable","Make it survive me — a GUI or one-click launcher, written documentation, and training so the team runs it without asking."]
+];
+document.getElementById('proc').innerHTML = STEPS.map((s,i)=>`
+<div class="step">
+  <div class="sn">STEP ${String(i+1).padStart(2,'0')}</div>
+  <h4>${s[0]}</h4><p>${s[1]}</p>
+</div>`).join('');
 
 /* ══ PROJECTS ══ */
 const PROJECTS = [
@@ -595,6 +642,18 @@ const PROJECTS = [
   stack:["Python","pandas","ClickHouse","Statistical methods"]
 },
 {
+  cat:["ops","analytics"], flag:"100+ people trained", year:"2022 — 2026",
+  title:"Training &amp; Enablement",
+  sum:"A tool nobody can operate is a tool that dies when you leave. I've trained over 100 people across dashboard usage, MDM administration and the reporting tools I've built.",
+  blocks:[
+    ["Why it's part of the job","Every system I build is designed to be handed over. That's a build constraint, not an afterthought — it's why the tools have GUIs instead of command-line flags, why <code>start.py</code> creates its own environment, and why <code>.command</code> launchers exist. But packaging only gets you halfway; the rest is sitting with people until they can do it themselves."],
+    ["What I've delivered","<strong>Dashboard training</strong> — walking stakeholders through the Power BI and Redash dashboards: not just which button to press, but what each metric actually means, where the numbers come from, and which comparisons are and aren't valid. Half of dashboard adoption failure is people not trusting figures they can't interrogate.<p><strong>MDM administration</strong> — enabling 25+ field staff to enrol devices, apply policies and troubleshoot without escalating, including written materials they could refer back to.</p><p><strong>Tool handover</strong> — training the people who run the weekly reporting pipeline and AutoMailer, so the automation isn't dependent on me being available on a Monday morning.</p>"],
+    ["The measure that matters","Not headcount trained — it's whether the escalations stop. The MDM rollout cut device-related issues by around 70%, and a meaningful part of that was field staff resolving things themselves rather than raising a ticket."]
+  ],
+  metrics:[["100+","people trained"],["3","training tracks"],["~70%","fewer escalations"]],
+  stack:["Training design","Documentation","Stakeholder enablement","Knowledge transfer"]
+},
+{
   cat:["ops"], flag:"", year:"2025 — 2026",
   title:"MDM Fleet Programme",
   sum:"Owned mobile device management for a 500+ tablet school fleet — the launch capability matrix, the platform comparison, and the two constraints nobody had asked about.",
@@ -690,13 +749,14 @@ document.getElementById('filters').addEventListener('click', e=>{
 /* ══ SKILLS ══ */
 const SKILLS = [
   {ic:"◈",t:"Data & Databases",n:"daily",l:["SQL","ClickHouse","MongoDB","MySQL","PostgreSQL","DBeaver","Query optimisation"]},
-  {ic:"◉",t:"Analytics & BI",n:"daily",l:["Power BI","Redash","Advanced Excel","KPI &amp; metric design","Impact reporting","Trend analysis"]},
+  {ic:"◉",t:"Analytics & BI",n:"daily",l:["Power BI","Redash","Zoho Analytics","Advanced Excel","KPI &amp; metric design","Impact reporting","Trend analysis"]},
+  {ic:"▤",t:"MIS &amp; reporting automation",n:"the core of what I do",l:["Requirements gathering","Specification writing","Scheduled pipelines","Automated distribution","Audit logging","Scalable reporting models"]},
   {ic:"⬡",t:"Python",n:"daily",l:["pandas","NumPy","openpyxl","matplotlib","Tkinter","pytest","PyInstaller","ETL"]},
   {ic:"◐",t:"Engineering",n:"working proficiency",l:["Flask","Node.js","Docker","REST APIs","OAuth 2.0","Git / GitHub","Pyodide / WASM","HTML / CSS / JS"]},
   {ic:"✦",t:"AI-assisted development",n:"how most recent tooling was built",l:["Claude Code","Cowork","Gemini","Spec writing","Output verification","Prompt design"]},
   {ic:"◇",t:"Operations & delivery",n:"current role",l:["Project management","JIRA","Assessment lifecycle","Field team coordination","Vendor management","MDM (Headwind)"]},
   {ic:"◎",t:"Quality & governance",n:"",l:["Test case authoring","Bug triage","Data quality audit","PII &amp; minors' data handling","Root-cause analysis"]},
-  {ic:"⬢",t:"Communication",n:"",l:["Executive reporting","Technical writing","Methodology docs","Non-technical training","English / Hindi / Gujarati"]}
+  {ic:"⬢",t:"Training &amp; development",n:"100+ people trained",l:["Dashboard training","MDM administration","Tool handover","Training material design","Executive reporting","English / Hindi / Gujarati"]}
 ];
 document.getElementById('skills-grid').innerHTML = SKILLS.map(s=>`
 <div class="skill-card">
@@ -756,6 +816,15 @@ document.querySelectorAll('.card').forEach((c,i)=>{
 document.querySelectorAll('.skill-card').forEach((c,i)=>{
   c.classList.add('rv'); c.style.transitionDelay = Math.min(i,7)*55 + 'ms'; io.observe(c);
 });
+
+/* light the process steps in sequence */
+const steps=[...document.querySelectorAll('.step')];
+const lio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(!e.isIntersecting) return;
+    setTimeout(()=>e.target.classList.add('lit'), reduce?0:steps.indexOf(e.target)*120);
+    lio.unobserve(e.target); });
+},{threshold:.35});
+steps.forEach(el=>lio.observe(el));
 
 /* ══ COUNTERS ══ */
 const fmt = (v,k)=> k==='k' && v>=1000 ? v.toLocaleString('en-IN') : v.toLocaleString('en-IN');
